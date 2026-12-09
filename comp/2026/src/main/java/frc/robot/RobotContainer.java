@@ -142,19 +142,17 @@ public class RobotContainer {
 
         registerNammedCommands();
 
-        bline_pahtplanner = new SendableChooser<>();
-        // blineAutos = new SendableChooser<>();
-
-        bline_pahtplanner.setDefaultOption("Do Nothing", blineSweep);
-
         autoChooser = new SendableChooser<>();
         blineAutos = new SendableChooser<>();
+        bline_pahtplanner = new SendableChooser<>();
 
         autoChooser.setDefaultOption("Do Nothing", new PathPlannerAuto("Do Nothing"));
         autoChooser.addOption("Mid Sweep", new PathPlannerAuto("Single Mid Sweep"));
 
         blineAutos.setDefaultOption("Test_BLine", pathBuilder.withPoseReset(drive::setPose).build(testPath));
         blineAutos.addOption("forward", pathBuilder.withPoseReset(drive::setPose).build(FORWARD));
+
+        bline_pahtplanner.setDefaultOption("Sweep", blineSweep);
 
         SmartDashboard.putData("Auto Chooser", autoChooser);
         SmartDashboard.putData("BLine Chooser", blineAutos);
