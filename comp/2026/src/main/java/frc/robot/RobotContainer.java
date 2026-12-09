@@ -136,7 +136,7 @@ public class RobotContainer {
 
         Command bline1 = pathBuilder.withPoseReset(drive::setPose).build(leftBump);
 
-        Command blineSweep = Commands.sequence(
+        Command blineSweep = BLineCommands.sequence(
                 bline1,
                 robotState.setStateShoot().withTimeout(2));
 
