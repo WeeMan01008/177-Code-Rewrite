@@ -63,10 +63,10 @@ public class RobotContainer {
     /**
      * The container for the robot. Contains subsystems, OI devices, and commands.
      */
-    private final Path sweep1 = new Path("Trench to Center");
-    private final Path sweep2 = new Path("Center Sweep");
-    private final Path sweep3 = new Path("End of Center Sweep Left");
-    private final Path sweep4 = new Path("Over Left Bump");
+    private final Path sweep1 = new Path("Trench_to_Center");
+    private final Path sweep2 = new Path("Center_Sweep");
+    private final Path sweep3 = new Path("End_of_Center_Sweep_Left");
+    private final Path sweep4 = new Path("Over_Left_Bump");
 
     public RobotContainer() {
         switch (Constants.currentMode) {
@@ -149,10 +149,9 @@ public class RobotContainer {
 
         autoChooser = new SendableChooser<>();
         //blineAutos = new SendableChooser<>();
-
-        autoChooser.setDefaultOption("Do Nothing", new PathPlannerAuto("Do Nothing"));
+        autoChooser.setDefaultOption("Bline Mid Sweep", blineSweep);
+        autoChooser.addOption("Do Nothing", new PathPlannerAuto("Do Nothing"));
         autoChooser.addOption("Pathplanner Mid Sweep", new PathPlannerAuto("Single Mid Sweep"));
-        autoChooser.addOption("Bline Mid Sweep", blineSweep);
 
         //blineAutos.setDefaultOption("Test_BLine", new Path("Test_Path"));
 

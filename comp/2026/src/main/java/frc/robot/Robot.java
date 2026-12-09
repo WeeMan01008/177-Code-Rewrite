@@ -132,6 +132,7 @@ public class Robot extends LoggedRobot {
 
         // schedule the autonomous command (example)
         if (m_autonomousCommand != null) {
+            System.out.println("SELECTED AUTO: " + m_autonomousCommand.getName());
             CommandScheduler.getInstance().schedule(m_autonomousCommand);
         }
     }
