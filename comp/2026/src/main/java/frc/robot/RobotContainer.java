@@ -32,6 +32,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.lib.BLine.*;
@@ -52,6 +53,7 @@ public class RobotContainer {
     public final Drive drive;
     private final SendableChooser<Command> autoChooser;
     private final SendableChooser<Command> blineAutos;
+    private final SendableChooser<Command> bline_pahtplanner;
 
     // Replace with CommandPS4Controller or CommandJoystick if needed
     private final CommandXboxController driverController = new CommandXboxController(0);
@@ -128,20 +130,35 @@ public class RobotContainer {
 
         registerNammedCommands();
 
-        autoChooser = new SendableChooser<>();
-        blineAutos = new SendableChooser<>();
-
         Path testPath = new Path("Test_Path");
         Path FORWARD = new Path("forward");
+        Path leftBump = new Path("left-bump2");
+
+        Command bline1 = pathBuilder.withPoseReset(drive::setPose).build(leftBump);
+
+        Command blineSweep = Commands.sequence(
+                bline1,
+                robotState.setStateShoot().withTimeout(2));
+
+        registerNammedCommands();
+
+        bline_pahtplanner = new SendableChooser<>();
+        // blineAutos = new SendableChooser<>();
+
+        bline_pahtplanner.setDefaultOption("Do Nothing", blineSweep);
+
+        autoChooser = new SendableChooser<>();
+        blineAutos = new SendableChooser<>();
 
         autoChooser.setDefaultOption("Do Nothing", new PathPlannerAuto("Do Nothing"));
         autoChooser.addOption("Mid Sweep", new PathPlannerAuto("Single Mid Sweep"));
 
         blineAutos.setDefaultOption("Test_BLine", pathBuilder.withPoseReset(drive::setPose).build(testPath));
-        blineAutos.setDefaultOption("forward", pathBuilder.withPoseReset(drive::setPose).build(FORWARD));
+        blineAutos.addOption("forward", pathBuilder.withPoseReset(drive::setPose).build(FORWARD));
 
         SmartDashboard.putData("Auto Chooser", autoChooser);
         SmartDashboard.putData("BLine Chooser", blineAutos);
+        SmartDashboard.putData("Bline and Pathplanner", autoChooser);
 
         // Configure the trigger bindings
         configureBindings();
