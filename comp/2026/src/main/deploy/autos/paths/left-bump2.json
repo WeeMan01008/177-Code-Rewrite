@@ -50,7 +50,7 @@
       "translation_target": {
         "x_meters": 7.87,
         "y_meters": 4.54,
-        "intermediate_handoff_radius_meters": 0.679,
+        "intermediate_handoff_radius_meters": 0.687,
         "handoff_radius_source": "auto"
       },
       "rotation_target": {
@@ -60,7 +60,7 @@
     },
     {
       "type": "rotation",
-      "rotation_radians": -0.5236,
+      "rotation_radians": -0.34907,
       "t_ratio": 0.6,
       "profiled_rotation": true
     },
@@ -83,7 +83,7 @@
         "intermediate_handoff_radius_meters": 0.6
       },
       "rotation_target": {
-        "rotation_radians": -0.2618,
+        "rotation_radians": -0.34907,
         "profiled_rotation": true
       }
     },
