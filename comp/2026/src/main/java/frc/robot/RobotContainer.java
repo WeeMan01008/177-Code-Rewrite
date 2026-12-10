@@ -124,7 +124,7 @@ public class RobotContainer {
                 drive::getChassisSpeeds,
                 drive::runVelocity,
                 new PIDController(2, 0, 0),
-                new PIDController(1, 0, 0),
+                new PIDController(10, 0, 0),
                 new PIDController(0.2, 0, 0)).withDefaultShouldFlip()
                 .withTRatioBasedTranslationHandoffs(true);
 
