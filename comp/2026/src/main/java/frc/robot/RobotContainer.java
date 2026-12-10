@@ -51,9 +51,9 @@ public class RobotContainer {
     private final RobotState robotState;
     public final Vision vision;
     public final Drive drive;
-    private final SendableChooser<Command> autoChooser;
+    // private final SendableChooser<Command> autoChooser;
     private final SendableChooser<Command> blineAutos;
-    private final SendableChooser<Command> bline_pahtplanner;
+    // private final SendableChooser<Command> bline_pahtplanner;
 
     // Replace with CommandPS4Controller or CommandJoystick if needed
     private final CommandXboxController driverController = new CommandXboxController(0);
@@ -142,21 +142,23 @@ public class RobotContainer {
 
         registerNammedCommands();
 
-        autoChooser = new SendableChooser<>();
+        // autoChooser = new SendableChooser<>();
         blineAutos = new SendableChooser<>();
-        bline_pahtplanner = new SendableChooser<>();
+        // bline_pahtplanner = new SendableChooser<>();
 
-        autoChooser.setDefaultOption("Do Nothing", new PathPlannerAuto("Do Nothing"));
-        autoChooser.addOption("Mid Sweep", new PathPlannerAuto("Single Mid Sweep"));
+        // autoChooser.setDefaultOption("Do Nothing", new PathPlannerAuto("Do
+        // Nothing"));
+        // autoChooser.addOption("Mid Sweep", new PathPlannerAuto("Single Mid Sweep"));
 
-        blineAutos.setDefaultOption("Test_BLine", pathBuilder.withPoseReset(drive::setPose).build(testPath));
+        blineAutos.setDefaultOption("Sweep", blineSweep);
+        blineAutos.addOption("Test_BLine", pathBuilder.withPoseReset(drive::setPose).build(testPath));
         blineAutos.addOption("forward", pathBuilder.withPoseReset(drive::setPose).build(FORWARD));
 
-        bline_pahtplanner.setDefaultOption("Sweep", blineSweep);
+        // bline_pahtplanner.setDefaultOption("Sweep", blineSweep);
 
-        SmartDashboard.putData("Auto Chooser", autoChooser);
+        // SmartDashboard.putData("Auto Chooser", autoChooser);
         SmartDashboard.putData("BLine Chooser", blineAutos);
-        SmartDashboard.putData("Bline and Pathplanner", autoChooser);
+        // SmartDashboard.putData("Bline and Pathplanner", autoChooser);
 
         // Configure the trigger bindings
         configureBindings();
