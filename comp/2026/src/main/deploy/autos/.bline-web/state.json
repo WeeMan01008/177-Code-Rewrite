@@ -30,10 +30,6 @@
   "path_groups": [],
   "linked_targets": [],
   "paths": {
-    "Center_Sweep.json": {
-      "display_name": "Center Sweep",
-      "editor_metadata": null
-    },
     "Trench_to_Center.json": {
       "display_name": "Trench to Center",
       "editor_metadata": null
@@ -42,12 +38,16 @@
       "display_name": "Test_Path",
       "editor_metadata": null
     },
-    "Over_Left_Bump.json": {
-      "display_name": "Over Left Bump",
-      "editor_metadata": null
-    },
     "End_of_Center_Sweep_Left.json": {
       "display_name": "End of Center Sweep Left",
+      "editor_metadata": null
+    },
+    "Center_Sweep.json": {
+      "display_name": "Center Sweep",
+      "editor_metadata": null
+    },
+    "Over_Left_Bump.json": {
+      "display_name": "Over Left Bump",
       "editor_metadata": null
     }
   },

@@ -137,6 +137,7 @@ public class RobotContainer {
         Command blineSweep = Commands.sequence(
                 robotState.setStateIntakeDeploy(),
                 Commands.waitSeconds(0.1),
+                robotState.setStateIdle(),
                 bline1,
                 robotState.setStateIntake(),
                 bline2,

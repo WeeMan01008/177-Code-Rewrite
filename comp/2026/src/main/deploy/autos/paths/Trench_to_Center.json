@@ -8,9 +8,15 @@
         "intermediate_handoff_radius_meters": 0.45
       },
       "rotation_target": {
-        "rotation_radians": 3.14159,
+        "rotation_radians": 0.0,
         "profiled_rotation": true
       }
+    },
+    {
+      "type": "rotation",
+      "rotation_radians": 0.0,
+      "t_ratio": 0.58889,
+      "profiled_rotation": true
     },
     {
       "type": "waypoint",
@@ -20,7 +26,7 @@
         "intermediate_handoff_radius_meters": 0.2
       },
       "rotation_target": {
-        "rotation_radians": 3.14159,
+        "rotation_radians": 1.5708,
         "profiled_rotation": true
       }
     }
