@@ -130,15 +130,26 @@ public class RobotContainer {
 
         registerNammedCommands();
 
-        Path testPath = new Path("Test_Path");
-        Path FORWARD = new Path("forward");
+        // Path testPath = new Path("Test_Path");
+        // Path FORWARD = new Path("forward");
         Path leftBump = new Path("left-bump2");
+        Path sweep2 = new Path("Sweep-2");
 
         Command bline1 = pathBuilder.withPoseReset(drive::setPose).build(leftBump);
+        Command bline2 = pathBuilder.withPoseReset(drive::setPose).build(sweep2);
 
-        Command blineSweep = BLineCommands.sequence(
+        Command blineSweep1 = BLineCommands.sequence(
                 bline1,
-                robotState.setStateShoot().withTimeout(2));
+                robotState.setStateShoot().andThen(Commands.waitSeconds(3)),
+                robotState.setStateIdle());
+
+        Command blineSweep2 = BLineCommands.sequence(
+                bline1,
+                robotState.setStateShoot().andThen(Commands.waitSeconds(3)),
+                robotState.setStateIdle(),
+                bline2,
+                robotState.setStateShoot().andThen(Commands.waitSeconds(3)),
+                robotState.setStateIdle());
 
         registerNammedCommands();
 
@@ -150,9 +161,12 @@ public class RobotContainer {
         // Nothing"));
         // autoChooser.addOption("Mid Sweep", new PathPlannerAuto("Single Mid Sweep"));
 
-        blineAutos.setDefaultOption("Sweep", blineSweep);
-        blineAutos.addOption("Test_BLine", pathBuilder.withPoseReset(drive::setPose).build(testPath));
-        blineAutos.addOption("forward", pathBuilder.withPoseReset(drive::setPose).build(FORWARD));
+        blineAutos.setDefaultOption("Sweep", blineSweep1);
+        blineAutos.addOption("Double Sweep", blineSweep2);
+        // blineAutos.addOption("Test_BLine",
+        // pathBuilder.withPoseReset(drive::setPose).build(testPath));
+        // blineAutos.addOption("forward",
+        // pathBuilder.withPoseReset(drive::setPose).build(FORWARD));
 
         // bline_pahtplanner.setDefaultOption("Sweep", blineSweep);
 
@@ -281,6 +295,10 @@ public class RobotContainer {
     public Command getAutonomousCommand() {
         // An example command will be run in autonomous
         return blineAutos.getSelected();
+    }
+
+    public Command disableIdle() {
+        return robotState.setStateIdle();
     }
 
     public Pose2d getPose2D() {

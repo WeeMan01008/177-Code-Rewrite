@@ -48,9 +48,46 @@
     {
       "path_id": "path-e301588a-066f-4211-8ef9-191cf4c0d455",
       "display_name": "left-bump2",
-      "file_name": "left-bump2.json"
+      "file_name": "left-bump2.json",
+      "editor_metadata": {
+        "linked_targets": [
+          {
+            "element_index": 13,
+            "target_id": "target-e7231ca0"
+          }
+        ]
+      }
+    },
+    {
+      "path_id": "path-ea70ffa8-b434-4b4e-8a62-52914f38e64d",
+      "display_name": "Sweep-2",
+      "file_name": "Sweep-2.json",
+      "editor_metadata": {
+        "preview": {
+          "start_pose": {
+            "x_meters": 4.282206518062027,
+            "y_meters": 2.9181027789607716,
+            "rotation_radians": 0
+          }
+        },
+        "linked_targets": [
+          {
+            "element_index": 0,
+            "target_id": "target-e7231ca0"
+          }
+        ]
+      }
     }
   ],
   "path_groups": [],
-  "linked_targets": []
+  "linked_targets": [
+    {
+      "target_id": "target-e7231ca0",
+      "display_name": "End of left bump 2",
+      "kind": "waypoint",
+      "x_meters": 2.51,
+      "y_meters": 3.9999999999999996,
+      "rotation_radians": 0
+    }
+  ]
 }
